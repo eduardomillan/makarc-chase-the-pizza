@@ -1,7 +1,7 @@
 # Mejoras de Chase the Pizza
 
 Juego original: el mono persigue la pizza; cada pizza da 1 punto y 3 segundos extra.
-Los valores de ajuste están como constantes al principio de `main.ts` (y `main.py`).
+Los valores de ajuste están como constantes al principio de `main.ts`  (`main.py`).
 
 ## 1. Enemigo fantasma y vidas
 Un fantasma persigue al mono (`enemy.follow`). Si lo toca, se pierde una vida (empiezas con 3,
@@ -28,15 +28,17 @@ Al subir de nivel aparece una pizza dorada (nuevo `SpriteKind.Bonus`) durante 5 
 También se añadió una pantalla de presentación con `game.splash`.
 
 ## Notas técnicas
-- `main.blocks` se ha eliminado (y quitado de `pxt.json`) porque habría quedado desfasado
-  respecto a `main.ts`. MakeCode lo regenera al abrir el proyecto; el código ya usa solo
-  construcciones convertibles a bloques.
-- `main.py` es el equivalente en Python de `main.ts`.
-- No he podido compilar ni ejecutar el juego en este entorno (no hay `pxt`/`mkc`): conviene
-  abrirlo en https://arcade.makecode.com/ y probarlo antes de publicar.
-
-## Otros cambios
-- Nombre del proyecto en `pxt.json`: de "Chase the Pizza - Eduardo" a `makarc-chase-the-pizza`,
-  igual que el repositorio.
-- Compilar con la CLI de MakeCode: `npm install -g makecode`, luego `mkc build`
-  (o `mkc serve` para el simulador local). `built/` y `pxt_modules/` están en `.gitignore`.
+- **El proyecto se programa en Python**: `main.py` es la única fuente (`main.ts` y `main.blocks`
+  se han eliminado; MakeCode los regenera). `pxt.json` tiene `"preferredEditor": "pyprj"`,
+  que hace que MakeCode abra el proyecto en el editor de Python.
+- **Compatible con bloques**: solo se usan construcciones que MakeCode Arcade convierte a bloques.
+  Se evitó: funciones con parámetros de tipo `Sprite`, funciones anidadas dentro de manejadores,
+  `return` dentro de manejadores, el operador ternario (`a if c else b`) y `music.x.play()`
+  (se usa `music.play(music.melody_playable(...), ...)`). La invulnerabilidad tras un golpe usa
+  `game.runtime()` en lugar de temporizadores en paralelo.
+- Compilar: `npm install -g makecode`, luego `mkc build -j` (JS, usado por el simulador) o
+  `mkc serve` para el simulador local. Con `pyprj`, `mkc build` nativo falla en la CLI
+  (`no magic`) aunque el código es válido; compila con `preferredEditor` en `blocksprj`.
+- Probado en el simulador (arranque, movimiento, fantasma, vidas, cuenta atrás, Game Over).
+  La conversión a bloques no se ha podido verificar aquí: abre el proyecto en
+  https://arcade.makecode.com y cambia a Bloques para comprobarlo.
