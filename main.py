@@ -87,13 +87,13 @@ def on_overlap_food(sprite, otherSprite):
     # La pizza reaparece sin quedar cortada por el borde
     otherSprite.set_position(randint(8, scene.screen_width() - 8),
         randint(8, scene.screen_height() - 8))
-    music.play(music.melody_playable(music.ba_ding), music.PlaybackMode.UNTIL_DONE)
+    music.play(music.melody_playable(music.ba_ding), music.PlaybackMode.IN_BACKGROUND)
     otherSprite.start_effect(effects.confetti, 200)
     if pizzas_eaten % PIZZAS_PER_LEVEL == 0:
         # Sube el nivel: el fantasma corre mas
         level += 1
         enemy.follow(monkey, ENEMY_START_SPEED + (level - 1) * ENEMY_SPEED_STEP)
-        music.play(music.melody_playable(music.power_up), music.PlaybackMode.UNTIL_DONE)
+        music.play(music.melody_playable(music.power_up), music.PlaybackMode.IN_BACKGROUND)
         monkey.say_text("Nivel " + str(level), 1000, False)
         # Aparece la pizza dorada
         spawn_bonus()
@@ -104,14 +104,14 @@ sprites.on_overlap(SpriteKind.player, SpriteKind.food, on_overlap_food)
 def on_overlap_bonus(sprite, otherSprite):
     info.change_score_by(BONUS_POINTS)
     info.start_countdown(info.countdown() + TIME_PER_PIZZA * 2)
-    music.play(music.melody_playable(music.magic_wand), music.PlaybackMode.UNTIL_DONE)
+    music.play(music.melody_playable(music.magic_wand), music.PlaybackMode.IN_BACKGROUND)
     otherSprite.destroy(effects.star_field, 300)
 sprites.on_overlap(SpriteKind.player, SpriteKind.Bonus, on_overlap_bonus)
 
 def on_overlap_heart(sprite, otherSprite):
     if info.life() < MAX_LIVES:
         info.change_life_by(1)
-    music.play(music.melody_playable(music.power_up), music.PlaybackMode.UNTIL_DONE)
+    music.play(music.melody_playable(music.power_up), music.PlaybackMode.IN_BACKGROUND)
     otherSprite.destroy(effects.hearts, 300)
 sprites.on_overlap(SpriteKind.player, SpriteKind.Heart, on_overlap_heart)
 
@@ -122,7 +122,7 @@ def on_overlap_enemy(sprite, otherSprite):
         invulnerable_until = game.runtime() + INVULNERABLE_MS
         combo = 0
         info.change_life_by(-1)
-        music.play(music.melody_playable(music.small_crash), music.PlaybackMode.UNTIL_DONE)
+        music.play(music.melody_playable(music.small_crash), music.PlaybackMode.IN_BACKGROUND)
         scene.camera_shake(4, 300)
         place_enemy_far_from_monkey()
         monkey.start_effect(effects.disintegrate, INVULNERABLE_MS)
@@ -136,7 +136,7 @@ def on_a_pressed():
         turbo_ready_at = game.runtime() + TURBO_COOLDOWN_MS
         controller.move_sprite(monkey, TURBO_SPEED, TURBO_SPEED)
         monkey.start_effect(effects.trail, TURBO_MS)
-        music.play(music.melody_playable(music.jump_up), music.PlaybackMode.UNTIL_DONE)
+        music.play(music.melody_playable(music.jump_up), music.PlaybackMode.IN_BACKGROUND)
 controller.A.on_event(ControllerButtonEvent.PRESSED, on_a_pressed)
 
 def on_update():

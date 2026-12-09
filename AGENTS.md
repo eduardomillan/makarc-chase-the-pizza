@@ -59,6 +59,22 @@ No se puede generar de forma fiable a mano ni desde la CLI. Procedimiento que fu
 MakeCode **reescribe `main.py`** al pasar por bloques (reordena declaraciones, cambia nombres
 `on_overlap` → `on_on_overlap`…). La versión generada por MakeCode es la que manda en `blocksprj`.
 
+### MakeCode cambia `pxt.json` al guardar (¡revisar tras cada pull de MakeCode!)
+Al subir cambios desde MakeCode (icono de GitHub) ocurrió esto sin que nadie lo pidiera:
+- **`preferredEditor` volvió a `"pyprj"`** (al editar en el editor de Python). El usuario quiere
+  `"blocksprj"`. Con `pyprj`, `mkc build` nativo falla con `no magic`.
+- **Desapareció `"version": "0.9.0"`**, de modo que el tag `v0.9.0` ya no coincidía con `pxt.json`.
+Después de cada `git pull` de cambios hechos desde MakeCode: `git diff <anterior> HEAD -- pxt.json`,
+restaurar `preferredEditor` y `version`, y recompilar. Para versionar: campo `version` en semver
+(`0.9.0`) + tag anotado `v0.9.0`. El workflow `makecode-release.yml` solo corre al crear una Release.
+
+### Editar `main.py` a mano no basta con `blocksprj`
+Con `blocksprj` MakeCode considera fuente `main.blocks`; `main.ts`/`main.py` se regeneran desde
+ellos y `mkc` compila `main.ts`. Si se cambia solo `main.py`, **los cambios no se compilan y MakeCode
+los perderá**. Tras cambiar el juego en `main.py`: pegarlo en MakeCode (proyecto nuevo o el del repo),
+comprobar bloques, y traer de vuelta `main.blocks` + `main.ts` + `main.py`. Mientras tanto, para probar
+en local el `main.py` nuevo, poner `pyprj` **temporalmente** y volver a `blocksprj` antes de commitear.
+
 ## 4. Código Python compatible con bloques
 
 Usar (confirmado en el código fuente de la librería con `//% block` / `blockId`):
@@ -75,6 +91,12 @@ Usar (confirmado en el código fuente de la librería con `//% block` / `blockId
 - Constantes como variables globales en MAYÚSCULAS al inicio (se convierten en bloques "set").
 
 Evitar (no se convierten bien a bloques):
+- **Nunca usar `music.play(..., UNTIL_DONE)` dentro de un manejador de solape** (`on_overlap`): Arcade
+  ejecuta el manejador en paralelo y mantiene la pareja de sprites marcada como "ya solapando" hasta
+  que el manejador termina. Con `UNTIL_DONE` los objetos tocados (corazón, pizza dorada) tardan ~1 s en
+  desaparecer y el mono puede cruzar una pizza sin comerla. Usar
+  `music.PlaybackMode.IN_BACKGROUND`, y hacer `destroy`/`set_position` cuanto antes. En general:
+  manejadores de solape cortos y sin esperas (`pause`, sonidos bloqueantes).
 - Funciones con parámetros de tipo `Sprite` (los bloques solo admiten número/texto/booleano/array).
 - `def` anidados dentro de manejadores, `lambda`.
 - `return` dentro de manejadores, operador ternario `a if c else b` → usar `if/else`.
@@ -99,6 +121,16 @@ Evitar (no se convierten bien a bloques):
 - `https://arcade.makecode.com/#github:usuario/repo` exige iniciar sesión en GitHub: no hacerlo.
   Inyectar un proyecto con `postMessage` (`controller=1`) no funcionó.
 - Si la pantalla del simulador sale negra: probable programa vacío (ver sección 3), no un fallo del juego.
+- **`game.on_update` se ejecuta también durante `game.splash`**: si el manejador usa sprites que aún
+  no existen (p. ej. `monkey`), el juego se queda en el splash sin cerrarlo. Guardar el acceso
+  con `if monkey:` solo en código de depuración; el código final no debe tocar sprites ahí hasta que
+  existan.
+- Un subtítulo largo en `game.splash` se desplaza y se corta ("A = turl"): máximo ~17 caracteres.
+- Para probar lógica sin jugar: variante temporal de `main.py` que llama a los manejadores desde
+  `on_update` (p. ej. `on_overlap_food(monkey, pizza)` cada 700 ms, con `HEART_EVERY` bajo) y
+  capturas de pantalla. **Restaurar el `main.py` real** después (guardar copia antes).
+- Poner una pizza justo delante del mono dentro del manejador de solape no sirve para probar: el
+  mono la rebasaba sin volver a disparar el evento.
 - Antes de compilar, mirar `git diff --stat`: una vez `main.py` apareció sobrescrito con 2 bytes
   ("En") por una edición externa y se perdieron cambios sin commitear. Commitear a menudo en local.
 
@@ -133,6 +165,18 @@ Evitar (no se convierten bien a bloques):
     nuevo, MakeCode generó `main.blocks`/`main.ts`/`main.py` sin bloques grises, se trajeron a este
     repo con `images.g.*`, y se comprobó compilación (JS y nativa) y simulador.
 13. **Este `AGENTS.md`:** pedido por el usuario para reutilizar el conocimiento en proyectos futuros.
+14. **Etiqueta `v0.9.0`:** `pxt.json` con `"version": "0.9.0"` y tag anotado subidos. Se explicó el
+    workflow de release (solo al crear una Release; compila `.uf2` para D51, F4 y Raspberry Pi).
+15. **Pull desde MakeCode** (`d766a31`): imágenes como assets (`pizza1`, `ghost`, `pizza2`), 0 bloques
+    grises, pero MakeCode puso `pyprj` y borró `version` → corregido y documentado arriba.
+16. **Tres mejoras nuevas** pedidas por el usuario (simples y típicas del género): corazón de vida
+    extra, turbo con A y combo de puntos (ver `docs/MEJORAS.md`, 6-8). Escritas en `main.py`; falta
+    regenerar `main.blocks`/`main.ts` desde MakeCode. El usuario los subió desde MakeCode
+    (`ecc3066`, 0 bloques grises, el botón A es el bloque `keyonevent`).
+17. **Fallo detectado por el usuario:** corazón y pizzas no desaparecían al pasar el mono. Causa:
+    `music.play(UNTIL_DONE)` en los manejadores de solape (ver sección 4). Corregido a
+    `IN_BACKGROUND` editando de forma coherente `main.py`, `main.ts` y `main.blocks` (el valor del
+    campo `playbackMode` en el XML); verificado en el simulador con pizzas consecutivas.
 
 ## 7. Checklist para un proyecto nuevo basado en este
 

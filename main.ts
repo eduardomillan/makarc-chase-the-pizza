@@ -28,14 +28,14 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         turbo_ready_at = game.runtime() + TURBO_COOLDOWN_MS
         controller.moveSprite(monkey, TURBO_SPEED, TURBO_SPEED)
         monkey.startEffect(effects.trail, TURBO_MS)
-        music.play(music.melodyPlayable(music.jumpUp), music.PlaybackMode.UntilDone)
+        music.play(music.melodyPlayable(music.jumpUp), music.PlaybackMode.InBackground)
     }
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Heart, function (sprite, otherSprite) {
     if (info.life() < MAX_LIVES) {
         info.changeLifeBy(1)
     }
-    music.play(music.melodyPlayable(music.powerUp), music.PlaybackMode.UntilDone)
+    music.play(music.melodyPlayable(music.powerUp), music.PlaybackMode.InBackground)
     otherSprite.destroy(effects.hearts, 300)
 })
 // Aparece en la esquina opuesta a la del mono
@@ -54,7 +54,7 @@ function place_enemy_far_from_monkey () {
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Bonus, function (sprite, otherSprite) {
     info.changeScoreBy(BONUS_POINTS)
     info.startCountdown(info.countdown() + TIME_PER_PIZZA * 2)
-    music.play(music.melodyPlayable(music.magicWand), music.PlaybackMode.UntilDone)
+    music.play(music.melodyPlayable(music.magicWand), music.PlaybackMode.InBackground)
     otherSprite.destroy(effects.starField, 300)
 })
 // Pizza dorada: bonus temporal
@@ -85,13 +85,13 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSpr
     info.startCountdown(info.countdown() + TIME_PER_PIZZA)
     // La pizza reaparece sin quedar cortada por el borde
     otherSprite.setPosition(randint(8, scene.screenWidth() - 8), randint(8, scene.screenHeight() - 8))
-    music.play(music.melodyPlayable(music.baDing), music.PlaybackMode.UntilDone)
+    music.play(music.melodyPlayable(music.baDing), music.PlaybackMode.InBackground)
     otherSprite.startEffect(effects.confetti, 200)
     if (pizzas_eaten % PIZZAS_PER_LEVEL == 0) {
         // Sube el nivel: el fantasma corre mas
         level += 1
         enemy.follow(monkey, ENEMY_START_SPEED + (level - 1) * ENEMY_SPEED_STEP)
-        music.play(music.melodyPlayable(music.powerUp), music.PlaybackMode.UntilDone)
+        music.play(music.melodyPlayable(music.powerUp), music.PlaybackMode.InBackground)
         monkey.sayText("Nivel " + ("" + level), 1000, false)
         // Aparece la pizza dorada
         spawn_bonus()
@@ -106,7 +106,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSp
         invulnerable_until = game.runtime() + INVULNERABLE_MS
         combo = 0
         info.changeLifeBy(-1)
-        music.play(music.melodyPlayable(music.smallCrash), music.PlaybackMode.UntilDone)
+        music.play(music.melodyPlayable(music.smallCrash), music.PlaybackMode.InBackground)
         scene.cameraShake(4, 300)
         place_enemy_far_from_monkey()
         monkey.startEffect(effects.disintegrate, INVULNERABLE_MS)
