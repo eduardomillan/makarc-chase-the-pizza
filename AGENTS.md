@@ -7,7 +7,9 @@ usuario. Aquí está lo acordado y lo aprendido, para no repetir errores. Idioma
 
 1. **Se programa en Python** (`main.py`), y el código **debe ser compatible con bloques** de MakeCode
    Arcade: cualquier construcción que no se convierta a bloque (bloque gris de código) es un defecto.
-2. Toda mejora o cambio se **documenta** en `docs/` (ver `docs/MEJORAS.md`) y, si procede, en el README.
+2. Toda mejora o cambio se **documenta en `README.md`** (secciones *Mejoras*, *Variables* y *Notas técnicas*;
+   antes estaba en `docs/MEJORAS.md`, ya integrado). Si se añade o cambia una variable, constante, función
+   o manejador de `main.py`, actualizar también la sección *Variables* del README.
 3. **Commit y push solo cuando el usuario lo pida.** No hacer push por iniciativa propia.
 4. El **nombre del proyecto** (`name` en `pxt.json`) debe coincidir con el nombre del repo.
 5. `preferredEditor` en `pxt.json` es `"blocksprj"` (el usuario lo quiere abriendo en Bloques).
@@ -138,7 +140,7 @@ Evitar (no se convierten bien a bloques):
 
 1. **Petición inicial:** añadir 5 mejoras al juego y documentarlas. Juego original: el mono persigue
    una pizza, +1 punto y +3 s por pizza, con cuenta atrás.
-2. **Mejoras implementadas** (ver `docs/MEJORAS.md`): fantasma enemigo + 3 vidas; niveles cada 5
+2. **Mejoras implementadas** (ver `README.md`): fantasma enemigo + 3 vidas; niveles cada 5
    pizzas con fantasma más rápido y cuenta atrás desde el inicio; mono y pizza dentro de pantalla;
    sonidos y efectos; pizza dorada de bonus (+5 puntos, +6 s) y pantalla de presentación.
 3. **Commit y push + instalar toolchain:** `npm install -g makecode`; `mkc build` falló con
@@ -170,13 +172,25 @@ Evitar (no se convierten bien a bloques):
 15. **Pull desde MakeCode** (`d766a31`): imágenes como assets (`pizza1`, `ghost`, `pizza2`), 0 bloques
     grises, pero MakeCode puso `pyprj` y borró `version` → corregido y documentado arriba.
 16. **Tres mejoras nuevas** pedidas por el usuario (simples y típicas del género): corazón de vida
-    extra, turbo con A y combo de puntos (ver `docs/MEJORAS.md`, 6-8). Escritas en `main.py`; falta
+    extra, turbo con A y combo de puntos (ver `README.md`, mejoras 6-8). Escritas en `main.py`; falta
     regenerar `main.blocks`/`main.ts` desde MakeCode. El usuario los subió desde MakeCode
     (`ecc3066`, 0 bloques grises, el botón A es el bloque `keyonevent`).
 17. **Fallo detectado por el usuario:** corazón y pizzas no desaparecían al pasar el mono. Causa:
     `music.play(UNTIL_DONE)` en los manejadores de solape (ver sección 4). Corregido a
     `IN_BACKGROUND` editando de forma coherente `main.py`, `main.ts` y `main.blocks` (el valor del
     campo `playbackMode` en el XML); verificado en el simulador con pizzas consecutivas.
+18. **Etiqueta `v0.9.1`:** se subió `"version": "0.9.1"` en `pxt.json` (commit "Versión 0.9.1") y el tag
+    anotado. Regla: el commit del tag lleva el mismo `version` que el tag.
+19. **Documentación unificada:** `docs/MEJORAS.md` se integró en `README.md` (y se borró `docs/`), con una
+    lista de variables (constantes, estado, sprites, funciones y manejadores). Los comentarios de
+    `main.py`/`main.ts`/`main.blocks` que citaban `docs/MEJORAS.md` ahora citan `README.md` (editados los
+    tres de forma coherente).
+20. **Pull desde MakeCode** (`815bf14`, "Less time to dissapear heart. Fix assets names"): el usuario renombró
+    los assets (`pizza1`→`pizza`, `pizza2`→`golden`) y acortó el efecto del corazón (300→200 ms).
+    `main.blocks` y `main.ts` quedaron bien, pero **`main.py` salió desactualizado** (seguía con
+    `pizza1`/`pizza2`/300: compilarlo con `pyprj` fallaría por assets inexistentes). Se sincronizó a mano
+    con `main.ts`. `pxt.json` esta vez no cambió. Lección: tras cada pull de MakeCode, comparar
+    `main.py` con `main.ts` (nombres de assets, números) y no fiarse de que el py esté al día.
 
 ## 7. Checklist para un proyecto nuevo basado en este
 
@@ -185,4 +199,4 @@ Evitar (no se convierten bien a bloques):
 3. Probar con `pyprj` + `mkc build -j` y `grep` en `built/binary.js`; ejecutar en el simulador.
 4. Generar `main.blocks`/`main.ts` con MakeCode (sección 3), verificar que no hay bloques grises,
    y dejar `preferredEditor` en `blocksprj` con los tres archivos listados en `files`.
-5. Documentar en `docs/` y commitear/pushear solo cuando el usuario lo pida.
+5. Documentar en el `README.md` (mejoras + lista de variables) y commitear/pushear solo cuando el usuario lo pida.

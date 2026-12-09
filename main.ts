@@ -138,7 +138,7 @@ let ENEMY_SPEED_STEP = 0
 let ENEMY_START_SPEED = 0
 let MAX_LIVES = 0
 let TIME_PER_PIZZA = 0
-// ---------- Constantes de ajuste (ver docs/MEJORAS.md) ----------
+// ---------- Constantes de ajuste (ver README.md) ----------
 let START_TIME = 10
 // segundos iniciales
 TIME_PER_PIZZA = 3

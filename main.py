@@ -43,7 +43,7 @@ def on_on_overlap(sprite, otherSprite):
         info.change_life_by(1)
     music.play(music.melody_playable(music.power_up),
         music.PlaybackMode.IN_BACKGROUND)
-    otherSprite.destroy(effects.hearts, 300)
+    otherSprite.destroy(effects.hearts, 200)
 sprites.on_overlap(SpriteKind.player, SpriteKind.Heart, on_on_overlap)
 
 # Aparece en la esquina opuesta a la del mono
@@ -69,7 +69,7 @@ sprites.on_overlap(SpriteKind.player, SpriteKind.Bonus, on_on_overlap2)
 def spawn_bonus():
     global golden
     golden = sprites.create(assets.image("""
-        pizza2
+        golden
         """), SpriteKind.Bonus)
     golden.set_position(randint(8, scene.screen_width() - 8),
         randint(8, scene.screen_height() - 8))
@@ -152,7 +152,7 @@ ENEMY_SPEED_STEP = 0
 ENEMY_START_SPEED = 0
 MAX_LIVES = 0
 TIME_PER_PIZZA = 0
-# ---------- Constantes de ajuste (ver docs/MEJORAS.md) ----------
+# ---------- Constantes de ajuste (ver README.md) ----------
 START_TIME = 10
 # segundos iniciales
 TIME_PER_PIZZA = 3
@@ -195,7 +195,7 @@ controller.move_sprite(monkey, BASE_SPEED, BASE_SPEED)
 # El mono no puede salir de la pantalla
 monkey.set_stay_in_screen(True)
 pizza = sprites.create(assets.image("""
-    pizza1
+    pizza
     """), SpriteKind.food)
 pizza.set_position(randint(8, scene.screen_width() - 8),
     randint(8, scene.screen_height() - 8))
