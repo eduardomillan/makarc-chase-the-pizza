@@ -29,16 +29,15 @@ También se añadió una pantalla de presentación con `game.splash`.
 
 ## Notas técnicas
 - **El proyecto se programa en Python**: `main.py` es la única fuente (`main.ts` y `main.blocks`
-  se han eliminado; MakeCode los regenera). `pxt.json` tiene `"preferredEditor": "pyprj"`,
-  que hace que MakeCode abra el proyecto en el editor de Python.
+  se han eliminado; MakeCode los regenera). `pxt.json` tiene `"preferredEditor": "blocksprj"`,
+  así que MakeCode abre el proyecto en Bloques; el editor de Python está a un clic.
 - **Compatible con bloques**: solo se usan construcciones que MakeCode Arcade convierte a bloques.
   Se evitó: funciones con parámetros de tipo `Sprite`, funciones anidadas dentro de manejadores,
   `return` dentro de manejadores, el operador ternario (`a if c else b`) y `music.x.play()`
   (se usa `music.play(music.melody_playable(...), ...)`). La invulnerabilidad tras un golpe usa
   `game.runtime()` en lugar de temporizadores en paralelo.
 - Compilar: `npm install -g makecode`, luego `mkc build -j` (JS, usado por el simulador) o
-  `mkc serve` para el simulador local. Con `pyprj`, `mkc build` nativo falla en la CLI
-  (`no magic`) aunque el código es válido; compila con `preferredEditor` en `blocksprj`.
+  `mkc serve` para el simulador local.
 - Probado en el simulador (arranque, movimiento, fantasma, vidas, cuenta atrás, Game Over).
   La conversión a bloques no se ha podido verificar aquí: abre el proyecto en
   https://arcade.makecode.com y cambia a Bloques para comprobarlo.
