@@ -3,6 +3,10 @@
 
 > Open this page at [https://eduardomillan.github.io/makarc-chase-the-pizza/](https://eduardomillan.github.io/makarc-chase-the-pizza/)
 
+## Mejoras
+
+Ver [docs/MEJORAS.md](docs/MEJORAS.md): fantasma y vidas, dificultad progresiva, límites de pantalla, sonido/efectos y pizza dorada.
+
 ## Use as Extension
 
 This repository can be added as an **extension** in MakeCode.
