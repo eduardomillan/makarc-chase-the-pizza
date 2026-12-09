@@ -66,25 +66,7 @@ sprites.on_overlap(SpriteKind.player, SpriteKind.food, on_on_overlap3)
 # Pizza dorada: bonus temporal
 def spawn_bonus():
     global golden
-    golden = sprites.create(img("""
-            . . . . . . 5 5 5 5 . . . . . .
-            . . . . . . 5 f f f 5 . . . . .
-            . . . . . . 5 5 f f f 5 . . . .
-            . . . . . 5 f 5 5 5 f f 5 . . .
-            . . . . 5 5 4 4 4 f 5 f f 5 . .
-            . . . . 5 4 2 4 4 4 f 5 f f 5 .
-            . . . 5 5 2 2 2 4 5 4 f 5 f f 5
-            . . . 5 4 4 2 4 4 4 4 4 5 5 5 5
-            . . 5 5 5 4 4 4 4 2 4 4 4 5 5 5
-            . . 5 4 4 4 4 4 2 2 2 4 4 5 5 5
-            . 5 4 2 4 4 5 4 4 2 4 4 5 5 5 f
-            . 5 2 2 2 4 4 4 4 4 4 5 5 5 f .
-            5 5 4 2 5 4 4 4 5 5 5 f f . . .
-            5 4 4 4 4 5 5 f f f f . . . . .
-            f 5 5 5 f f f . . . . . . . . .
-            f f f f . . . . . . . . . . . .
-            """),
-        SpriteKind.Bonus)
+    golden = sprites.create(assets.image("""pizza2"""), SpriteKind.Bonus)
     golden.set_position(randint(8, scene.screen_width() - 8),
         randint(8, scene.screen_height() - 8))
     golden.lifespan = BONUS_SECONDS * 1000
@@ -126,44 +108,15 @@ monkey = sprites.create(assets.image("""
 controller.move_sprite(monkey)
 # El mono no puede salir de la pantalla
 monkey.set_stay_in_screen(True)
-pizza = sprites.create(img("""
-        . . . . . . b b b b . . . . . .
-        . . . . . . b 4 4 4 b . . . . .
-        . . . . . . b b 4 4 4 b . . . .
-        . . . . . b 4 b b b 4 4 b . . .
-        . . . . b d 5 5 5 4 b 4 4 b . .
-        . . . . b 3 2 3 5 5 4 e 4 4 b .
-        . . . b d 2 2 2 5 7 5 4 e 4 4 e
-        . . . b 5 3 2 3 5 5 5 5 e e e e
-        . . b d 7 5 5 5 3 2 3 5 5 e e e
-        . . b 5 5 5 5 5 2 2 2 5 5 d e e
-        . b 3 2 3 5 7 5 3 2 3 5 d d e 4
-        . b 2 2 2 5 5 5 5 5 5 d d e 4 .
-        b d 3 2 d 5 5 5 d d d 4 4 . . .
-        b 5 5 5 5 d d 4 4 4 4 . . . . .
-        4 d d d 4 4 4 . . . . . . . . .
-        4 4 4 4 . . . . . . . . . . . .
-        """),
-    SpriteKind.food)
+pizza = sprites.create(assets.image("""
+    pizza1
+    """), SpriteKind.food)
 pizza.set_position(randint(8, scene.screen_width() - 8),
     randint(8, scene.screen_height() - 8))
 # Fantasma que persigue al mono
-enemy = sprites.create(img("""
-        . . . . . 1 1 1 1 1 1 . . . . .
-        . . . 1 1 1 1 1 1 1 1 1 1 . . .
-        . . 1 1 1 1 1 1 1 1 1 1 1 1 . .
-        . 1 1 1 f f 1 1 1 1 f f 1 1 1 .
-        . 1 1 1 f f 1 1 1 1 f f 1 1 1 .
-        . 1 1 1 1 1 1 1 1 1 1 1 1 1 1 .
-        . 1 1 1 1 1 1 f f 1 1 1 1 1 1 .
-        . 1 1 1 1 1 1 f f 1 1 1 1 1 1 .
-        . 1 1 1 1 1 1 1 1 1 1 1 1 1 1 .
-        . 1 1 1 1 1 1 1 1 1 1 1 1 1 1 .
-        . 1 1 1 1 1 1 1 1 1 1 1 1 1 1 .
-        . 1 1 . 1 1 1 . . 1 1 1 . 1 1 .
-        . 1 . . . 1 . . . . 1 . . . 1 .
-        """),
-    SpriteKind.enemy)
+enemy = sprites.create(assets.image("""
+    ghost
+    """), SpriteKind.enemy)
 place_enemy_far_from_monkey()
 enemy.follow(monkey, ENEMY_START_SPEED)
 info.set_score(0)

@@ -1,6 +1,5 @@
 {
     "name": "makarc-chase-the-pizza",
-    "version": "0.9.0",
     "description": "",
     "dependencies": {
         "device": "*"
@@ -24,5 +23,5 @@
     "supportedTargets": [
         "arcade"
     ],
-    "preferredEditor": "blocksprj"
+    "preferredEditor": "pyprj"
 }
