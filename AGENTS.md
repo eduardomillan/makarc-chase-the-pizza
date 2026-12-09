@@ -200,6 +200,9 @@ Evitar (no se convierten bien a bloques):
     estándar). Se definió una propia, alineada con el CHANGELOG, para enseñarla al alumnado: etiqueta de
     categoría + prioridad en cada línea (sección 8). Se anotaron además dos mejoras pedidas: el mono
     recupera el cuerpo al ganar vidas y el botón B que va añadiendo fantasmas de colores.
+23. **Etiqueta `v0.9.2`:** primera versión sacada con el procedimiento de la sección 8 (`[Sin publicar]` →
+    `[0.9.2]`, `version` 0.9.2 en `pxt.json`, tag anotado). Incluye los cambios de MakeCode (assets, corazón
+    200 ms) y la documentación unificada.
 
 ## 7. Checklist para un proyecto nuevo basado en este
 

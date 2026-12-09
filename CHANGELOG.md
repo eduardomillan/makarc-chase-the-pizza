@@ -9,6 +9,8 @@ Categorías: **Añadido** (funciones nuevas), **Cambiado** (comportamiento o est
 
 ## [Sin publicar]
 
+## [0.9.2] - 2026-12-09
+
 ### Añadido
 - `CHANGELOG.md` y `TODO.md`. El TODO sigue una convención propia (categoría del CHANGELOG +
   prioridad en cada línea), documentada en su cabecera y en la sección 8 de `AGENTS.md`.
@@ -80,6 +82,7 @@ extra, con cuenta atrás.
 - Con `blocksprj` y solo `main.py`, el compilador ignoraba el código: "Build OK" pero programa vacío
   (pantalla negra). Se añadieron `main.blocks` y `main.ts` generados por MakeCode.
 
-[Sin publicar]: https://github.com/eduardomillan/makarc-chase-the-pizza/compare/v0.9.1...HEAD
+[Sin publicar]: https://github.com/eduardomillan/makarc-chase-the-pizza/compare/v0.9.2...HEAD
+[0.9.2]: https://github.com/eduardomillan/makarc-chase-the-pizza/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/eduardomillan/makarc-chase-the-pizza/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/eduardomillan/makarc-chase-the-pizza/releases/tag/v0.9.0

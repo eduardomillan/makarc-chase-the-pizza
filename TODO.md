@@ -101,8 +101,8 @@ queda en el CHANGELOG, bajo `### Corregido`, como:
 
 ## Cambios y mejoras técnicas
 
-- [ ] [Añadido] (media) **Crear una Release `v0.9.1` en GitHub** para que el workflow
-  `makecode-release.yml` genere los `.uf2` (D51, F4 y Raspberry Pi). Hoy hay tag, pero no Release ni
+- [ ] [Añadido] (media) **Crear una Release `v0.9.2` en GitHub** para que el workflow
+  `makecode-release.yml` genere los `.uf2` (D51, F4 y Raspberry Pi). Hoy hay tags, pero no Release ni
   binarios.
 - [ ] [Añadido] (media) **Script de comprobación tras cada pull de MakeCode:** `pxt.json` (`name`,
   `version`, `preferredEditor`), 0 bloques grises, `main.py` coherente con `main.ts`, y compilación en
