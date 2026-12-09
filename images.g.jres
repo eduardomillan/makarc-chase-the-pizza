@@ -4,20 +4,20 @@
         "mimeType": "image/x-mkcd-f4",
         "displayName": "Monkey"
     },
-    "image2": {
-        "data": "hwQQABAAAAAAAAAAAAC7RAAAAAAAu11NAAAAALsjU00AAAC7XSJSTQAAu11XI10EALA9MlVV1QS7SyUiVVfVBEu7NTJVVUUAS7RVVSNTTQBLtFRXIlJNALBES1UjU00AAEvkVFXVBAAAsETuVd0EAAAAS+Te7QAAAACw5O5OAAAAAADu7gQAAA==",
-        "mimeType": "image/x-mkcd-f4",
-        "displayName": "pizza1"
-    },
     "image3": {
         "data": "hwQQAA0AAAAAAAAAAAAAAAAQEREREQEAABERERERAAAQEREREQEAABDxHxEREQAAEfEfERERAQAREREREREAABEREf8RAQAAERER/xEBAAAREREREREAABHxHxEREQEAEPEfERERAAAQEREREQEAAAAREREREQAAABARERERAQAAAAAAAAAAAA==",
         "mimeType": "image/x-mkcd-f4",
         "displayName": "ghost"
     },
+    "image2": {
+        "data": "hwQQABAAAAAAAAAAAAC7RAAAAAAAu11NAAAAALsjU00AAAC7XSJSTQAAu11XI10EALA9MlVV1QS7SyUiVVfVBEu7NTJVVUUAS7RVVSNTTQBLtFRXIlJNALBES1UjU00AAEvkVFXVBAAAsETuVd0EAAAAS+Te7QAAAACw5O5OAAAAAADu7gQAAA==",
+        "mimeType": "image/x-mkcd-f4",
+        "displayName": "pizza"
+    },
     "image4": {
         "data": "hwQQABAAAAAAAAAAAABV/wAAAAAAVUX1AAAAAFUkRPUAAABVRSJC9QAAVUVFJEUPAFBFQkREVA9V9SQiREVUD/VVREJERPQA9V9ERCRE9QD1X09FIkL1AFD/9UQkRPUAAPVfT0RUDwAAUP9VRFUPAAAA9V9VVQAAAABQX1X1AAAAAABVVQ8AAA==",
         "mimeType": "image/x-mkcd-f4",
-        "displayName": "pizza2"
+        "displayName": "golden"
     },
     "*": {
         "mimeType": "image/x-mkcd-f4",

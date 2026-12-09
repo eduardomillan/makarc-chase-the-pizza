@@ -36,7 +36,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Heart, function (sprite, otherSp
         info.changeLifeBy(1)
     }
     music.play(music.melodyPlayable(music.powerUp), music.PlaybackMode.InBackground)
-    otherSprite.destroy(effects.hearts, 300)
+    otherSprite.destroy(effects.hearts, 200)
 })
 // Aparece en la esquina opuesta a la del mono
 function place_enemy_far_from_monkey () {
@@ -59,7 +59,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Bonus, function (sprite, otherSp
 })
 // Pizza dorada: bonus temporal
 function spawn_bonus () {
-    golden = sprites.create(assets.image`pizza2`, SpriteKind.Bonus)
+    golden = sprites.create(assets.image`golden`, SpriteKind.Bonus)
     golden.setPosition(randint(8, scene.screenWidth() - 8), randint(8, scene.screenHeight() - 8))
     golden.lifespan = BONUS_SECONDS * 1000
     golden.startEffect(effects.halo, BONUS_SECONDS * 1000)
@@ -178,7 +178,7 @@ monkey = sprites.create(assets.image`Monkey`, SpriteKind.Player)
 controller.moveSprite(monkey, BASE_SPEED, BASE_SPEED)
 // El mono no puede salir de la pantalla
 monkey.setStayInScreen(true)
-let pizza = sprites.create(assets.image`pizza1`, SpriteKind.Food)
+let pizza = sprites.create(assets.image`pizza`, SpriteKind.Food)
 pizza.setPosition(randint(8, scene.screenWidth() - 8), randint(8, scene.screenHeight() - 8))
 // Fantasma que persigue al mono
 enemy = sprites.create(assets.image`ghost`, SpriteKind.Enemy)
