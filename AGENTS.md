@@ -1,0 +1,144 @@
+# AGENTS.md — Guía para agentes en proyectos MakeCode Arcade
+
+Este repo (`makarc-chase-the-pizza`) es la **base para futuros proyectos** de MakeCode Arcade del
+usuario. Aquí está lo acordado y lo aprendido, para no repetir errores. Idioma de trabajo: **español**.
+
+## 1. Reglas del usuario (no negociables)
+
+1. **Se programa en Python** (`main.py`), y el código **debe ser compatible con bloques** de MakeCode
+   Arcade: cualquier construcción que no se convierta a bloque (bloque gris de código) es un defecto.
+2. Toda mejora o cambio se **documenta** en `docs/` (ver `docs/MEJORAS.md`) y, si procede, en el README.
+3. **Commit y push solo cuando el usuario lo pida.** No hacer push por iniciativa propia.
+4. El **nombre del proyecto** (`name` en `pxt.json`) debe coincidir con el nombre del repo.
+5. `preferredEditor` en `pxt.json` es `"blocksprj"` (el usuario lo quiere abriendo en Bloques).
+6. Sin atribuciones en mensajes de commit.
+7. Informar con honestidad de lo que NO se ha podido verificar (p. ej. la conversión a bloques).
+
+## 2. Stack y comandos
+
+- Herramienta: CLI de MakeCode, `npm install -g makecode` (comando `mkc`). Target `arcade` v4.1.33.
+- `mkc build -j` → compila a JavaScript (lo que usa el simulador).
+- `mkc build` → compilación nativa (genera `built/n3/binary.hex`).
+- `mkc serve --port 7777` → simulador local en http://localhost:7777.
+- `built/`, `pxt_modules/` y similares están en `.gitignore`.
+- **Cuidado:** `pkill -f "mkc serve"` mata tu propia shell porque el comando contiene ese texto.
+  Usa `pkill -f "[m]kc serve"` en una llamada aparte, o lanza `mkc serve` con `nohup ... &`.
+
+## 3. Archivos del proyecto y `preferredEditor` (lección clave)
+
+`preferredEditor` indica en qué editor abre el proyecto MakeCode: `blocksprj` = Bloques,
+`pyprj` = Python, `tsprj` = JavaScript.
+
+**Trampa descubierta:** con `blocksprj` y **solo `main.py`** (sin `main.blocks` ni `main.ts`) el
+compilador **ignora `main.py`**. `mkc build` dice "Build OK" pero el programa sale **vacío** (pantalla
+negra en el simulador). Es un falso positivo. Para comprobar que el código se compila de verdad:
+`grep -c "<función_tuya>" built/binary.js` debe ser > 0.
+
+Reglas derivadas:
+- Con `blocksprj`, el repo debe contener **`main.blocks` + `main.ts` + `main.py`**, y los tres
+  listados en `files` de `pxt.json`. Esos archivos **los genera MakeCode** (no se escriben a mano).
+- Con `pyprj`, basta `main.py`: `mkc build -j` compila bien. El `mkc build` nativo falló con
+  `no magic` con `pyprj` (problema de la CLI, no del código).
+- No añadir a `files` un `main.blocks` que no exista: `mkc build` falla con `ENOENT`.
+- No poner `main.ts`/`main.blocks` en `.gitignore`: son archivos del proyecto que MakeCode
+  regenera y sube a GitHub al guardar.
+- Si falta `main.blocks`, MakeCode **no muestra el selector Blocks/Python/JavaScript**.
+
+### Cómo obtener `main.blocks` correcto
+No se puede generar de forma fiable a mano ni desde la CLI. Procedimiento que funcionó:
+1. En arcade.makecode.com: **New Project** → cambiar a **Python** → pegar `main.py`.
+2. Pulsar **Blocks** y comprobar que no hay bloques grises.
+3. Subir a un repo de GitHub aparte con el icono de GitHub (**Create repository**), p. ej.
+   `makarc-chase-the-pizza-2`.
+4. Clonarlo (`git clone`) y traer a este repo `main.blocks`, `main.ts`, `main.py` y la lista `files`
+   de `pxt.json`. Revisar `grep -o 'type="[^"]*"' main.blocks | sort | uniq -c`: no debe aparecer
+   `typescript_statement` (= bloque gris).
+5. Conservar o recoger `images.g.jres` / `images.g.ts` (si el proyecto nuevo no tiene el asset,
+   usar el de este repo; el dibujo puede diferir) y recompilar.
+
+MakeCode **reescribe `main.py`** al pasar por bloques (reordena declaraciones, cambia nombres
+`on_overlap` → `on_on_overlap`…). La versión generada por MakeCode es la que manda en `blocksprj`.
+
+## 4. Código Python compatible con bloques
+
+Usar (confirmado en el código fuente de la librería con `//% block` / `blockId`):
+- Manejadores a nivel de módulo: `sprites.on_overlap(...)` con `def` de primer nivel.
+- Variables globales con `global x` dentro de los manejadores que las asignan.
+- `info.set_life/change_life_by`, `info.start_countdown(info.countdown() + n)`, `game.splash(t, s)`,
+  `sprite.follow(otro, vel)`, `set_stay_in_screen(True)`, `sprite.say_text(txt, ms, False)`,
+  `sprite.lifespan = ms`, `sprite.start_effect(...)`, `scene.camera_shake(...)`,
+  `sprite.destroy(efecto, ms)`, `game.runtime()`.
+- Sonido: `music.play(music.melody_playable(music.ba_ding), music.PlaybackMode.UNTIL_DONE)`.
+- Tipos de sprite propios: `@namespace class SpriteKind: Bonus = SpriteKind.create()`.
+- Funciones propias **sin parámetros** (`def place_enemy_far_from_monkey():`), que acceden a globales.
+- Posiciones aleatorias con enteros: `randint(8, scene.screen_width() - 8)`.
+- Constantes como variables globales en MAYÚSCULAS al inicio (se convierten en bloques "set").
+
+Evitar (no se convierten bien a bloques):
+- Funciones con parámetros de tipo `Sprite` (los bloques solo admiten número/texto/booleano/array).
+- `def` anidados dentro de manejadores, `lambda`.
+- `return` dentro de manejadores, operador ternario `a if c else b` → usar `if/else`.
+- `music.x.play()` → usar `music.play(...)`.
+- `timer.after(...)` (no existe en Arcade core) → usar `game.runtime()` o `control.run_in_parallel`
+  solo si es imprescindible.
+- **Variable asignada por primera vez dentro de un `if`**: pxt-py la declara antes como
+  `let x: Tipo;`, que se muestra como bloque gris (`typescript_statement`). Solución: mover esa
+  creación a una función propia (`def spawn_bonus():`) para que la primera asignación esté al
+  nivel superior de la función.
+- `global x` para una variable que no existe a nivel de módulo → error `No binding found for global variable`.
+- **Imágenes: usar `img("""...""")` en línea** en vez de `assets.image("""Monkey""")`. Un `main.py`
+  que referencia un asset solo funciona si existen `images.g.jres`/`images.g.ts`; al pegarlo en un
+  proyecto nuevo el asset falta (el bloque queda con la imagen `null`).
+
+## 5. Cómo verificar (sin navegador del usuario)
+
+- La extensión Claude in Chrome puede no estar conectada. Alternativa: Chromium headless +
+  CDP con Node (`node --experimental-websocket script.mjs`): abrir `http://localhost:7777`, pulsar
+  `z` (botón A) para pasar el splash, mantener flechas, y `Page.captureScreenshot`.
+- Con `--virtual-time-budget` y `--screenshot` solo se ve el primer pantallazo (splash).
+- `https://arcade.makecode.com/#github:usuario/repo` exige iniciar sesión en GitHub: no hacerlo.
+  Inyectar un proyecto con `postMessage` (`controller=1`) no funcionó.
+- Si la pantalla del simulador sale negra: probable programa vacío (ver sección 3), no un fallo del juego.
+- Antes de compilar, mirar `git diff --stat`: una vez `main.py` apareció sobrescrito con 2 bytes
+  ("En") por una edición externa y se perdieron cambios sin commitear. Commitear a menudo en local.
+
+## 6. Historial de lo hablado (cronología)
+
+1. **Petición inicial:** añadir 5 mejoras al juego y documentarlas. Juego original: el mono persigue
+   una pizza, +1 punto y +3 s por pizza, con cuenta atrás.
+2. **Mejoras implementadas** (ver `docs/MEJORAS.md`): fantasma enemigo + 3 vidas; niveles cada 5
+   pizzas con fantasma más rápido y cuenta atrás desde el inicio; mono y pizza dentro de pantalla;
+   sonidos y efectos; pizza dorada de bonus (+5 puntos, +6 s) y pantalla de presentación.
+3. **Commit y push + instalar toolchain:** `npm install -g makecode`; `mkc build` falló con
+   `timer.after` (no existe) → se cambió por `control.run_in_parallel` y luego por `game.runtime()`.
+4. **Nombre del proyecto:** estaba como "Chase the Pizza - Eduardo"; se cambió a
+   `makarc-chase-the-pizza` (igual que el repo).
+5. **Probar en simulador:** `mkc serve`; Chromium headless + CDP. Se vio el splash cortado
+   ("fant.") y se acortó el subtítulo.
+6. **Cómo verlo el usuario:** http://localhost:7777, MakeCode → Import URL del repo, o GitHub Pages.
+7. **Requisito:** programar en **Python** compatible con **bloques** → se reescribió `main.py` como
+   única fuente, se eliminaron `main.ts`/`main.blocks`, y se quitaron construcciones no convertibles.
+8. **`preferredEditor`:** el usuario preguntó qué hace; se cambió a `pyprj` y luego, a petición, a
+   `blocksprj`. Pregunta de si `main.ts`/`main.blocks` van al `.gitignore` → no (ver sección 3).
+9. **Galería de MakeCode:** el push no actualiza la galería; hay que hacer Pull o reimportar.
+10. **Faltaba `main.blocks` y el selector de bloques:** se propuso pegar el código en un proyecto
+    nuevo, comprobar bloques y subirlo a `makarc-chase-the-pizza-2`. Al revisarlo: todo se
+    convertía salvo un bloque gris (`let golden: Sprite;`) → se movió la pizza dorada a
+    `spawn_bonus()`.
+11. **Falta el asset del mono** al pegar `main.py` en un proyecto nuevo → para pegar código sin
+    assets conviene `img("""...""")` en línea. El proyecto final conserva `assets.image("""Monkey""")`
+    con `images.g.jres`/`images.g.ts`, como lo genera MakeCode.
+12. **Descubierto:** `blocksprj` + solo `main.py` compila a un programa vacío (ver sección 3) y dejó
+    `master` vacío por un momento. **Resuelto:** el usuario pegó el código corregido en el proyecto
+    nuevo, MakeCode generó `main.blocks`/`main.ts`/`main.py` sin bloques grises, se trajeron a este
+    repo con `images.g.*`, y se comprobó compilación (JS y nativa) y simulador.
+13. **Este `AGENTS.md`:** pedido por el usuario para reutilizar el conocimiento en proyectos futuros.
+
+## 7. Checklist para un proyecto nuevo basado en este
+
+1. Copiar el repo, cambiar `name` en `pxt.json` al nombre del repo nuevo y actualizar el README.
+2. Escribir el juego en `main.py` con las reglas de la sección 4 e imágenes en línea.
+3. Probar con `pyprj` + `mkc build -j` y `grep` en `built/binary.js`; ejecutar en el simulador.
+4. Generar `main.blocks`/`main.ts` con MakeCode (sección 3), verificar que no hay bloques grises,
+   y dejar `preferredEditor` en `blocksprj` con los tres archivos listados en `files`.
+5. Documentar en `docs/` y commitear/pushear solo cuando el usuario lo pida.

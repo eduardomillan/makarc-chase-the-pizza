@@ -28,16 +28,22 @@ Al subir de nivel aparece una pizza dorada (nuevo `SpriteKind.Bonus`) durante 5 
 También se añadió una pantalla de presentación con `game.splash`.
 
 ## Notas técnicas
-- **El proyecto se programa en Python**: `main.py` es la única fuente (`main.ts` y `main.blocks`
-  se han eliminado; MakeCode los regenera). `pxt.json` tiene `"preferredEditor": "blocksprj"`,
-  así que MakeCode abre el proyecto en Bloques; el editor de Python está a un clic.
-- **Compatible con bloques**: solo se usan construcciones que MakeCode Arcade convierte a bloques.
-  Se evitó: funciones con parámetros de tipo `Sprite`, funciones anidadas dentro de manejadores,
-  `return` dentro de manejadores, el operador ternario (`a if c else b`) y `music.x.play()`
-  (se usa `music.play(music.melody_playable(...), ...)`). La invulnerabilidad tras un golpe usa
-  `game.runtime()` en lugar de temporizadores en paralelo.
-- Compilar: `npm install -g makecode`, luego `mkc build -j` (JS, usado por el simulador) o
-  `mkc serve` para el simulador local.
-- Probado en el simulador (arranque, movimiento, fantasma, vidas, cuenta atrás, Game Over).
-  La conversión a bloques no se ha podido verificar aquí: abre el proyecto en
-  https://arcade.makecode.com y cambia a Bloques para comprobarlo.
+- **El proyecto se programa en Python** y es compatible con bloques. `pxt.json` tiene
+  `"preferredEditor": "blocksprj"`: MakeCode lo abre en Bloques y el selector Python/JavaScript
+  está disponible.
+- **Archivos**: `main.blocks`, `main.ts` y `main.py` los genera MakeCode (se obtuvieron pegando el
+  código en un proyecto nuevo, subiéndolo a otro repo y trayendo los archivos aquí). Los tres están
+  en `files` de `pxt.json`, junto con `images.g.jres` / `images.g.ts` (imagen `Monkey`).
+  MakeCode reescribe `main.py` al pasar por bloques: declara las variables globales al final del
+  archivo y renombra los manejadores (`on_on_overlap...`). Es normal.
+- **Sin bloques grises**: la pizza dorada está en la función `spawn_bonus()`; si se creaba dentro del
+  `if` de subida de nivel, MakeCode generaba un bloque de código gris (`let golden: Sprite;`).
+- Se evitó: funciones con parámetros de tipo `Sprite`, funciones anidadas en manejadores, `return`
+  en manejadores, ternarios y `music.x.play()` (se usa `music.play(music.melody_playable(...), ...)`).
+  La invulnerabilidad tras un golpe usa `game.runtime()`.
+- Compilar: `npm install -g makecode`, luego `mkc build -j` (JS, usado por el simulador),
+  `mkc build` (nativo) o `mkc serve` para el simulador local. Comprobar que el programa no sale
+  vacío: `grep -c spawn_bonus built/binary.js` debe ser mayor que 0.
+- Probado en el simulador: arranque, movimiento, fantasma, vidas, cuenta atrás y Game Over. La
+  subida de nivel y la pizza dorada se probaron solo por compilación, no jugando.
+- Más contexto y lecciones para proyectos futuros: `AGENTS.md`.
