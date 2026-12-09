@@ -1,7 +1,7 @@
 # Mejoras de Chase the Pizza
 
 Juego original: el mono persigue la pizza; cada pizza da 1 punto y 3 segundos extra.
-Los valores de ajuste están como constantes al principio de `main.ts`  (`main.py`).
+Los valores de ajuste están como constantes al principio de `main.py`.
 
 ## 1. Enemigo fantasma y vidas
 Un fantasma persigue al mono (`enemy.follow`). Si lo toca, se pierde una vida (empiezas con 3,
