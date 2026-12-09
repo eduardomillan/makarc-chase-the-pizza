@@ -10,6 +10,8 @@ usuario. Aquí está lo acordado y lo aprendido, para no repetir errores. Idioma
 2. Toda mejora o cambio se **documenta en `README.md`** (secciones *Mejoras*, *Variables* y *Notas técnicas*;
    antes estaba en `docs/MEJORAS.md`, ya integrado). Si se añade o cambia una variable, constante, función
    o manejador de `main.py`, actualizar también la sección *Variables* del README.
+   Cada cambio se anota además en `CHANGELOG.md` (bajo *Sin publicar*) y los bugs, comprobaciones
+   pendientes e ideas se llevan en `TODO.md`, ambos con las convenciones de la **sección 8**.
 3. **Commit y push solo cuando el usuario lo pida.** No hacer push por iniciativa propia.
 4. El **nombre del proyecto** (`name` en `pxt.json`) debe coincidir con el nombre del repo.
 5. `preferredEditor` en `pxt.json` es `"blocksprj"` (el usuario lo quiere abriendo en Bloques).
@@ -191,6 +193,13 @@ Evitar (no se convierten bien a bloques):
     `pizza1`/`pizza2`/300: compilarlo con `pyprj` fallaría por assets inexistentes). Se sincronizó a mano
     con `main.ts`. `pxt.json` esta vez no cambió. Lección: tras cada pull de MakeCode, comparar
     `main.py` con `main.ts` (nombres de assets, números) y no fiarse de que el py esté al día.
+21. **`CHANGELOG.md` y `TODO.md`:** pedidos por el usuario para llevar el registro de cambios (formato Keep a
+    Changelog, versiones con tag) y los bugs, nuevas funciones y cambios pendientes. Al sacar una versión:
+    mover *Sin publicar* a la nueva versión, subir `version` en `pxt.json` y crear el tag.
+22. **Convención del TODO:** el usuario preguntó si los TODO tienen convenciones como el CHANGELOG (no hay
+    estándar). Se definió una propia, alineada con el CHANGELOG, para enseñarla al alumnado: etiqueta de
+    categoría + prioridad en cada línea (sección 8). Se anotaron además dos mejoras pedidas: el mono
+    recupera el cuerpo al ganar vidas y el botón B que va añadiendo fantasmas de colores.
 
 ## 7. Checklist para un proyecto nuevo basado en este
 
@@ -199,4 +208,40 @@ Evitar (no se convierten bien a bloques):
 3. Probar con `pyprj` + `mkc build -j` y `grep` en `built/binary.js`; ejecutar en el simulador.
 4. Generar `main.blocks`/`main.ts` con MakeCode (sección 3), verificar que no hay bloques grises,
    y dejar `preferredEditor` en `blocksprj` con los tres archivos listados en `files`.
-5. Documentar en el `README.md` (mejoras + lista de variables) y commitear/pushear solo cuando el usuario lo pida.
+5. Copiar `CHANGELOG.md` y `TODO.md` como plantilla (sección 8): vaciar las entradas del juego anterior y
+   dejar las convenciones.
+6. Documentar en el `README.md` (mejoras + lista de variables) y commitear/pushear solo cuando el usuario lo pida.
+
+## 8. Convenciones de CHANGELOG y TODO (reutilizables en otros proyectos)
+
+El usuario las quiere también como material para enseñar al alumnado: **mantenerlas tal cual** y
+referenciarlas desde otros proyectos (`makarc-chase-the-pizza` es la plantilla).
+
+### CHANGELOG.md
+- Estándar real: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) + versiones
+  [semánticas](https://semver.org/lang/es/) (`0.9.1`). Versiones de la más nueva a la más antigua.
+- Categorías (en español): **Añadido**, **Cambiado**, **Corregido**, **Eliminado**.
+- Los cambios en curso van en `## [Sin publicar]`. Al sacar versión: renombrarlo a `## [X.Y.Z] - AAAA-MM-DD`,
+  abrir un `[Sin publicar]` vacío, subir `version` en `pxt.json` (el commit del tag lleva ese valor) y
+  crear el tag anotado `vX.Y.Z`.
+- Al final, enlaces de comparación entre tags (`compare/vA...vB`).
+
+### TODO.md
+- **No hay estándar para los TODO** (solo costumbres: listas `- [ ]` en Markdown, el formato `todo.txt`,
+  etiquetas `TODO`/`FIXME` en comentarios, o Issues de GitHub). Usamos una convención propia, alineada
+  con el CHANGELOG para que cada pendiente pase a él sin reescribirlo:
+
+  `- [ ] [Categoría] (prioridad) **Título corto.** Detalle.`
+
+- Categoría = la del CHANGELOG (`[Añadido]`, `[Cambiado]`, `[Corregido]`, `[Eliminado]`) más
+  `[Verificar]` para comprobaciones pendientes (si salen bien se marcan y se borran; si fallan pasan a
+  `[Corregido]`).
+- Prioridad: `(alta)` rompe el juego o hace perder trabajo, `(media)`, `(baja)` cosmético o idea.
+  Las asigna el agente como propuesta; el usuario las ajusta.
+- Orden: dentro de cada sección, de mayor a menor prioridad. Secciones: bugs, por verificar, nuevas
+  funcionalidades (primero las **pedidas por el usuario**, luego las **ideas** sin decidir) y cambios
+  técnicos.
+- Al terminar un pendiente: `[x]`, copiarlo al CHANGELOG bajo *Sin publicar* en su categoría y borrarlo
+  del TODO. Detalle completo y ejemplo en la cabecera de `TODO.md`.
+- Las peticiones del usuario ("anota esto en el TODO") se apuntan con su categoría y prioridad, con
+  cómo podrían hacerse y las preguntas abiertas, **sin implementarlas** hasta que lo pida.

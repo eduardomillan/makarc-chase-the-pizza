@@ -1,4 +1,4 @@
-> Open this page at [https://eduardomillan.github.io/makarc-chase-the-pizza/](https://eduardomillan.github.io/makarc-chase-the-pizza/)
+> Abre esta página en [https://eduardomillan.github.io/makarc-chase-the-pizza/](https://eduardomillan.github.io/makarc-chase-the-pizza/)
 
 # Chase the Pizza
 
@@ -45,7 +45,7 @@ Cada 7 pizzas (`HEART_EVERY`) aparece un corazón (nuevo `SpriteKind.Heart`) dur
 ### 7. Turbo con el botón A
 Pulsar A da un impulso de velocidad (170 en vez de 100) durante 0,8 s, con estela. Después hay
 3 s de espera (`TURBO_COOLDOWN_MS`) antes de poder usarlo otra vez. La velocidad normal se
-restaura en `game.on_update`, sin temporizadores en paralelo. El splash avisa: "A = turbo".
+restaura en `game.on_update`, sin temporizadores en paralelo. La pantalla de presentación avisa: "A = turbo".
 
 ### 8. Combo de puntos
 Si comes una pizza antes de 3 s (`COMBO_WINDOW_MS`) desde la anterior, el combo sube (x2, x3, máximo
@@ -151,29 +151,31 @@ Los assets están en `images.g.jres` / `images.g.ts`: `Monkey` (mono), `pizza` (
   `mkc build` (nativo) o `mkc serve` para el simulador local. Comprobar que el programa no sale
   vacío: `grep -c spawn_bonus built/binary.js` debe ser mayor que 0.
 - **Verificación:** probado en el simulador el arranque, el movimiento, el fantasma, las vidas, la
-  cuenta atrás, el Game Over y varias pizzas seguidas con combo x3. La subida de nivel y la pizza
+  cuenta atrás, el fin de partida y varias pizzas seguidas con combo x3. La subida de nivel y la pizza
   dorada se vieron con una variante temporal de depuración, no jugando una partida completa. No se
   ha comprobado directamente que el mono recoja un corazón ni la velocidad real del turbo.
+- Historial de versiones: [CHANGELOG.md](CHANGELOG.md). Bugs, comprobaciones pendientes e ideas:
+  [TODO.md](TODO.md).
 - Más contexto y lecciones para proyectos futuros: [AGENTS.md](AGENTS.md).
 
-## Use as Extension
+## Usar como extensión
 
-This repository can be added as an **extension** in MakeCode.
+Este repositorio se puede añadir como **extensión** en MakeCode.
 
-* open [https://arcade.makecode.com/](https://arcade.makecode.com/)
-* click on **New Project**
-* click on **Extensions** under the gearwheel menu
-* search for **https://github.com/eduardomillan/makarc-chase-the-pizza** and import
+* abre [https://arcade.makecode.com/](https://arcade.makecode.com/)
+* pulsa **New Project** (Nuevo proyecto)
+* pulsa **Extensions** (Extensiones) en el menú del engranaje
+* busca **https://github.com/eduardomillan/makarc-chase-the-pizza** e impórtalo
 
-## Edit this project
+## Editar este proyecto
 
-To edit this repository in MakeCode.
+Para editar este repositorio en MakeCode:
 
-* open [https://arcade.makecode.com/](https://arcade.makecode.com/)
-* click on **Import** then click on **Import URL**
-* paste **https://github.com/eduardomillan/makarc-chase-the-pizza** and click import
+* abre [https://arcade.makecode.com/](https://arcade.makecode.com/)
+* pulsa **Import** (Importar) y luego **Import URL** (Importar URL)
+* pega **https://github.com/eduardomillan/makarc-chase-the-pizza** y pulsa importar
 
-#### Metadata (used for search, rendering)
+#### Metadatos (usados para la búsqueda y el renderizado)
 
 * for PXT/arcade
 <script src="https://makecode.com/gh-pages-embed.js"></script><script>makeCodeRender("{{ site.makecode.home_url }}", "{{ site.github.owner_name }}/{{ site.github.repository_name }}");</script>
