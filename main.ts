@@ -59,7 +59,7 @@ function spawnBonus() {
 scene.setBackgroundColor(10)
 
 // Mejora 5 (extra): pantalla de instrucciones
-game.splash("Chase the Pizza", "Come pizzas, huye del fantasma")
+game.splash("Chase the Pizza", "Huye del fantasma")
 
 let monkey = sprites.create(assets.image`Monkey`, SpriteKind.Player)
 controller.moveSprite(monkey)

@@ -49,7 +49,7 @@ def spawn_bonus():
 
 # ---------- Inicio ----------
 scene.set_background_color(10)
-game.splash("Chase the Pizza", "Come pizzas, huye del fantasma")
+game.splash("Chase the Pizza", "Huye del fantasma")
 
 monkey = sprites.create(assets.image("""Monkey"""), SpriteKind.player)
 controller.move_sprite(monkey)
